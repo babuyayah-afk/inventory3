@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Technologies - ICT Inventory System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login/Register Container -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <div class="login-header">
+                <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo">
+                    <g>
+                        <path d="M40 20L60 70L20 70L40 20Z" fill="#2563EB" opacity="0.9"/>
+                        <path d="M40 20L55 50L25 50L40 20Z" fill="#3B82F6"/>
+                        <circle cx="40" cy="45" r="8" fill="#60A5FA" stroke="white" stroke-width="3"/>
+                    </g>
+                    <path d="M70 40L85 40L85 55L100 55" stroke="#2563EB" stroke-width="3" stroke-dasharray="5 5"/>
+                    <circle cx="105" cy="55" r="5" fill="#10B981"/>
+                    <text x="30" y="95" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="24" fill="#1F2937">ABC</text>
+                    <text x="30" y="115" font-family="Inter, Arial, sans-serif" font-weight="400" font-size="16" fill="#6B7280">TECHNOLOGIES</text>
+                </svg>
+                <h1>ICT Inventory System</h1>
+                <p id="authModeText">Welcome back! Please login to continue</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Email address" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+                </div>
+                
+                <div class="terms-checkbox">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span class="checkmark"></span>
+                        <span class="terms-text">I agree to the <a href="#" onclick="showTermsModal(event)">Terms and Conditions</a> and <a href="#" onclick="showPrivacyModal(event)">Privacy Policy</a></span>
+                    </label>
+                </div>
+                
+                <div class="remember-forgot">
+                    <label>
+                        <input type="checkbox" id="rememberMe"> Remember me
+                    </label>
+                    <a href="#" onclick="resetPassword()">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn" id="authSubmitBtn">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+            
+            <div class="social-login-buttons">
+                <button class="social-btn google-btn" onclick="handleSocialLogin('google')">
+                    <i class="fab fa-google"></i>
+                    <span id="googleBtnText">Sign in with Google</span>
+                </button>
+                
+                <button class="social-btn microsoft-btn" onclick="handleSocialLogin('microsoft')">
+                    <i class="fab fa-microsoft"></i>
+                    <span id="microsoftBtnText">Sign in with Microsoft</span>
+                </button>
+            </div>
+            
+            <div class="auth-toggle">
+                <p id="toggleText">Don't have an account? <a href="#" onclick="toggleAuthMode()">Register here</a></p>
+            </div>
+            
+            <div class="login-footer">
+                <p>© 2024 ABC Technologies Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal" id="termsModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>Terms and Conditions</h2>
+                <button class="close-modal" onclick="closeModal('termsModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="max-height: 60vh; overflow-y: auto;">
+                <div class="terms-content">
+                    <h3>1. Acceptance of Terms</h3>
+                    <p>By accessing and using the ABC Technologies ICT Inventory System, you agree to be bound by these Terms and Conditions.</p>
+                    <h3>2. System Usage</h3>
+                    <p>The ICT Inventory System is provided for authorized employees of ABC Technologies to manage ICT assets.</p>
+                    <h3>3. User Responsibilities</h3>
+                    <p>You are responsible for maintaining the confidentiality of your account credentials and all activities under your account.</p>
+                    <h3>4. Asset Accountability</h3>
+                    <p>You are accountable for any ICT assets assigned to you and must report any loss, damage, or malfunction immediately.</p>
+                    <h3>5. Data Privacy</h3>
+                    <p>Your personal information will be collected and processed in accordance with our Privacy Policy.</p>
+                    <h3>6. System Security</h3>
+                    <p>You agree not to attempt to bypass or compromise system security.</p>
+                    <h3>7. Prohibited Activities</h3>
+                    <p>You are prohibited from using the system for unauthorized purposes or modifying system data without authorization.</p>
+                    <h3>8. Termination of Access</h3>
+                    <p>ABC Technologies reserves the right to suspend or terminate access for violations of these terms.</p>
+                    <p style="margin-top: 20px; font-style: italic;">Last Updated: March 2024</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal('termsModal')">Close</button>
+                <button class="save-btn" onclick="acceptTermsFromModal()">I Accept Terms</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal" id="privacyModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>Privacy Policy</h2>
+                <button class="close-modal" onclick="closeModal('privacyModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="max-height: 60vh; overflow-y: auto;">
+                <div class="privacy-content">
+                    <h3>1. Information We Collect</h3>
+                    <p>We collect personal information including name, email, department, role, and asset assignment history.</p>
+                    <h3>2. How We Use Your Information</h3>
+                    <p>Your information is used for managing ICT assets, facilitating maintenance, and ensuring security compliance.</p>
+                    <h3>3. Data Storage and Security</h3>
+                    <p>Your data is stored securely using Firebase Cloud Services with encryption at rest and in transit.</p>
+                    <h3>4. Data Sharing</h3>
+                    <p>We may share your information with ICT support team, department managers, and HR as needed.</p>
+                    <h3>5. Your Rights</h3>
+                    <p>You have the right to access, correct, or request deletion of your data.</p>
+                    <p style="margin-top: 20px; font-style: italic;">Last Updated: March 2024</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal('privacyModal')">Close</button>
+                <button class="save-btn" onclick="acceptPrivacyFromModal()">I Accept Privacy Policy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="sidebar-logo">
+                    <path d="M10 8L16 25L4 25L10 8Z" fill="#2563EB" opacity="0.9"/>
+                    <path d="M10 8L14 18L6 18L10 8Z" fill="#3B82F6"/>
+                    <circle cx="10" cy="16" r="3" fill="#60A5FA" stroke="white" stroke-width="1.5"/>
+                    <path d="M22 14L26 14L26 19L30 19" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <circle cx="32" cy="19" r="2" fill="#10B981"/>
+                </svg>
+                <h3>ICT Inventory</h3>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+                <a href="inventory.html" class="nav-item"><i class="fas fa-boxes"></i><span>Inventory</span></a>
+                <a href="employees.html" class="nav-item"><i class="fas fa-users"></i><span>Employees</span></a>
+                <a href="assignments.html" class="nav-item"><i class="fas fa-laptop"></i><span>Assignments</span></a>
+                <a href="reports.html" class="nav-item"><i class="fas fa-chart-bar"></i><span>Reports</span></a>
+                <a href="maintenance.html" class="nav-item"><i class="fas fa-tools"></i><span>Maintenance</span></a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://via.placeholder.com/40x40" alt="User" class="user-avatar" id="userAvatar">
+                    <div>
+                        <p class="user-name" id="userName">Loading...</p>
+                        <p class="user-role">Employee</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <div class="top-bar">
+                <div class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+                <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search inventory, employees..." id="globalSearch"></div>
+                <div class="top-bar-actions">
+                    <button class="notification-btn" onclick="showNotifications()"><i class="fas fa-bell"></i><span class="badge">0</span></button>
+                    <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+                </div>
+            </div>
+            <div id="contentArea" class="content-area">
+                <!-- Dashboard content will be loaded dynamically -->
+                <div class="dashboard-stats" id="dashboardStats"></div>
+                <div class="charts-grid">
+                    <div class="chart-card"><h3>Inventory by Category</h3><canvas id="categoryChart"></canvas></div>
+                    <div class="chart-card"><h3>Item Status Distribution</h3><canvas id="statusChart"></canvas></div>
+                </div>
+                <div class="recent-activity"><h3>Recent Activity</h3><div class="activity-list" id="activityList"></div></div>
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="quick-action-btn" onclick="location.href='inventory.html?action=add'"><i class="fas fa-plus-circle"></i><span>Add New Item</span></button>
+                        <button class="quick-action-btn" onclick="location.href='employees.html?action=add'"><i class="fas fa-user-plus"></i><span>Add Employee</span></button>
+                        <button class="quick-action-btn" onclick="location.href='assignments.html'"><i class="fas fa-exchange-alt"></i><span>Assign Item</span></button>
+                        <button class="quick-action-btn" onclick="location.href='reports.html'"><i class="fas fa-file-alt"></i><span>Generate Report</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;"><div class="spinner"></div></div>
+
+    <script type="module" src="assets/firebase-config.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

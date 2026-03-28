@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees - ABC Technologies ICT Inventory</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="https://via.placeholder.com/40x40/2563eb/ffffff?text=ABC" alt="ABC Technologies" class="sidebar-logo">
+                <h3>ICT Inventory</h3>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+                <a href="employees.html" class="nav-item active">
+                    <i class="fas fa-users"></i>
+                    <span>Employees</span>
+                </a>
+                <a href="assignments.html" class="nav-item">
+                    <i class="fas fa-laptop"></i>
+                    <span>Assignments</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="maintenance.html" class="nav-item">
+                    <i class="fas fa-tools"></i>
+                    <span>Maintenance</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://via.placeholder.com/40x40" alt="User" class="user-avatar">
+                    <div>
+                        <p class="user-name" id="userName">John Doe</p>
+                        <p class="user-role">ICT Administrator</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search employees..." id="employeeSearch">
+                </div>
+                
+                <div class="top-bar-actions">
+                    <button class="notification-btn" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Employees Content -->
+            <div class="content-area">
+                <div class="inventory-section">
+                    <div class="section-header">
+                        <h2>Employee Management</h2>
+                        <div class="header-actions">
+                            <button class="filter-btn" onclick="showEmployeeFilterModal()">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                            <button class="export-btn" onclick="exportEmployees()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="add-btn" onclick="showAddEmployeeModal()">
+                                <i class="fas fa-user-plus"></i> Add Employee
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Employee Summary Cards -->
+                    <div class="inventory-summary">
+                        <div class="summary-card">
+                            <div class="summary-icon blue">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="summary-details">
+                                <span class="summary-label">Total Employees</span>
+                                <span class="summary-value" id="totalEmployees">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <div class="summary-icon green">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div class="summary-details">
+                                <span class="summary-label">Active</span>
+                                <span class="summary-value" id="activeEmployees">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <div class="summary-icon orange">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div class="summary-details">
+                                <span class="summary-label">With Assets</span>
+                                <span class="summary-value" id="employeesWithAssets">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="summary-card">
+                            <div class="summary-icon red">
+                                <i class="fas fa-user-times"></i>
+                            </div>
+                            <div class="summary-details">
+                                <span class="summary-label">Inactive</span>
+                                <span class="summary-value" id="inactiveEmployees">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Department Filter Tabs -->
+                    <div class="category-tabs">
+                        <button class="tab-btn active" onclick="filterByDepartment('all')">All</button>
+                        <button class="tab-btn" onclick="filterByDepartment('IT')">IT</button>
+                        <button class="tab-btn" onclick="filterByDepartment('HR')">HR</button>
+                        <button class="tab-btn" onclick="filterByDepartment('Finance')">Finance</button>
+                        <button class="tab-btn" onclick="filterByDepartment('Marketing')">Marketing</button>
+                        <button class="tab-btn" onclick="filterByDepartment('Operations')">Operations</button>
+                        <button class="tab-btn" onclick="filterByDepartment('Sales')">Sales</button>
+                    </div>
+                    
+                    <!-- Employees Table -->
+                    <div class="table-responsive">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee Code</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Assigned Assets</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeesTableBody">
+                                <!-- Data will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination" id="employeePagination">
+                        <!-- Pagination will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Employee Modal -->
+    <div class="modal" id="employeeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="employeeModalTitle">Add New Employee</h2>
+                <button class="close-modal" onclick="closeModal('employeeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="employeeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Employee Code <span class="required">*</span></label>
+                            <input type="text" id="empCode" placeholder="e.g., EMP001" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="empStatus">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="on-leave">On Leave</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" placeholder="First name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" placeholder="Last name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Department <span class="required">*</span></label>
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="IT">IT</option>
+                                <option value="HR">HR</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Administration">Administration</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Designation <span class="required">*</span></label>
+                            <input type="text" id="designation" placeholder="e.g., System Administrator" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" id="empEmail" placeholder="employee@abctech.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Phone <span class="required">*</span></label>
+                            <input type="tel" id="empPhone" placeholder="+1234567890" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Join Date</label>
+                            <input type="date" id="joinDate">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Employee Type</label>
+                            <select id="employeeType">
+                                <option value="full-time">Full Time</option>
+                                <option value="part-time">Part Time</option>
+                                <option value="contract">Contract</option>
+                                <option value="intern">Intern</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="empAddress" rows="2" placeholder="Employee address"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea id="empNotes" rows="2" placeholder="Additional information"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal('employeeModal')">Cancel</button>
+                <button class="save-btn" onclick="saveEmployee()">Save Employee</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Employee Modal -->
+    <div class="modal" id="viewEmployeeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Employee Details</h2>
+                <button class="close-modal" onclick="closeModal('viewEmployeeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="employee-profile">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-title">
+                            <h3 id="viewEmployeeName">John Smith</h3>
+                            <p id="viewEmployeeCode">EMP001</p>
+                        </div>
+                        <span class="status-badge" id="viewEmployeeStatus">Active</span>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="detail-row">
+                            <div class="detail-label">Department:</div>
+                            <div class="detail-value" id="viewEmployeeDept">IT</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Designation:</div>
+                            <div class="detail-value" id="viewEmployeeDesignation">System Administrator</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Email:</div>
+                            <div class="detail-value" id="viewEmployeeEmail">john.smith@abctech.com</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Phone:</div>
+                            <div class="detail-value" id="viewEmployeePhone">+1234567890</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Join Date:</div>
+                            <div class="detail-value" id="viewEmployeeJoinDate">2024-01-15</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Employee Type:</div>
+                            <div class="detail-value" id="viewEmployeeType">Full Time</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Address:</div>
+                            <div class="detail-value" id="viewEmployeeAddress">123 Main St, City</div>
+                        </div>
+                    </div>
+                    
+                    <div class="assigned-assets-section">
+                        <h4>Assigned Assets</h4>
+                        <div class="table-responsive">
+                            <table class="assets-table">
+                                <thead>
+                                    <tr>
+                                        <th>Asset Tag</th>
+                                        <th>Category</th>
+                                        <th>Model</th>
+                                        <th>Assigned Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="employeeAssetsList">
+                                    <!-- Assets will be loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal('viewEmployeeModal')">Close</button>
+                <button class="edit-btn" onclick="editEmployeeFromView()">Edit Employee</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteEmployeeModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Confirm Delete</h2>
+                <button class="close-modal" onclick="closeModal('deleteEmployeeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this employee? This action cannot be undone.</p>
+                <p class="warning-text">Note: This employee has <span id="employeeAssetCount">0</span> assigned assets that will need to be reassigned.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal('deleteEmployeeModal')">Cancel</button>
+                <button class="delete-confirm-btn" onclick="confirmDeleteEmployee()">Delete Employee</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Modal -->
+    <div class="modal" id="employeeFilterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Filter Employees</h2>
+                <button class="close-modal" onclick="closeModal('employeeFilterModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="filterEmpDepartment">
+                        <option value="">All Departments</option>
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Operations">Operations</option>
+                        <option value="Sales">Sales</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="filterEmpStatus">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="on-leave">On Leave</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Employee Type</label>
+                    <select id="filterEmpType">
+                        <option value="">All Types</option>
+                        <option value="full-time">Full Time</option>
+                        <option value="part-time">Part Time</option>
+                        <option value="contract">Contract</option>
+                        <option value="intern">Intern</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Asset Assignment</label>
+                    <select id="filterAssetAssignment">
+                        <option value="">All</option>
+                        <option value="with-assets">With Assets</option>
+                        <option value="without-assets">Without Assets</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="clearEmployeeFilters()">Clear Filters</button>
+                <button class="cancel-btn" onclick="closeModal('employeeFilterModal')">Cancel</button>
+                <button class="save-btn" onclick="applyEmployeeFilters()">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Employees Modal -->
+    <div class="modal" id="importEmployeeModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>Import Employees</h2>
+                <button class="close-modal" onclick="closeModal('importEmployeeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Upload a CSV file with employee data. The file should have the following columns:</p>
+                <ul class="import-instructions">
+                    <li>Employee Code</li>
+                    <li>First Name</li>
+                    <li>Last Name</li>
+                    <li>Department</li>
+                    <li>Designation</li>
+                    <li>Email</li>
+                    <li>Phone</li>
+                </ul>
+                
+                <div class="file-upload-area">
+                    <input type="file" id="employeeFileInput" accept=".csv" style="display: none;">
+                    <button class="upload-btn" onclick="document.getElementById('employeeFileInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Choose File
+                    </button>
+                    <span id="selectedFileName">No file chosen</span>
+                </div>
+                
+                <div class="sample-download">
+                    <a href="#" onclick="downloadSampleEmployeeCSV()">Download Sample CSV</a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal('importEmployeeModal')">Cancel</button>
+                <button class="save-btn" onclick="importEmployees()">Import Employees</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script type="module" src="assets/firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

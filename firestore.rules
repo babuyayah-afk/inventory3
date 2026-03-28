@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return isAuthenticated() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Inventory collection
+    match /inventory/{document} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && (isAdmin() || request.resource.data.status == 'available');
+      allow update: if isAuthenticated() && (isAdmin() || 
+                    (resource.data.status == request.resource.data.status));
+      allow delete: if isAdmin();
+    }
+    
+    // Employees collection
+    match /employees/{document} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // Assignments collection
+    match /assignments/{document} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && 
+                    exists(/databases/$(database)/documents/inventory/$(request.resource.data.itemId)) &&
+                    exists(/databases/$(database)/documents/employees/$(request.resource.data.employeeId));
+      allow update: if isAuthenticated();
+      allow delete: if isAdmin();
+    }
+    
+    // Maintenance collection
+    match /maintenance/{document} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isAdmin();
+    }
+    
+    // Audit logs collection (write-only for most users)
+    match /audit_logs/{document} {
+      allow read: if isAdmin();
+      allow create: if isAuthenticated();
+      allow update: if false;
+      allow delete: if false;
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (isAdmin() || request.auth.uid == userId);
+      allow create: if request.auth.uid == userId;
+      allow update: if request.auth.uid == userId;
+      allow delete: if false;
+    }
+    
+    // Vendors collection
+    match /vendors/{document} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}
